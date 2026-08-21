@@ -90,6 +90,7 @@ TimeAlign   <- "America%2FMexico_City"
 Granularity <- "H6"
 Start <- "2015-01-01"
 End   <- "2015-10-01"
+APIVersion <- "v20" # use "v1" for the legacy server
 ```
 
 ### 4. Two Functions as an example
@@ -97,9 +98,9 @@ End   <- "2015-10-01"
 **InstList** in order to get the available instruments in *Oanda* , and **HisPrices*** to get the historical prices of the selected instrument, in this case the 117th so is the *XAU_USD*, that is Gold Vs Usd.
 
 ```r
-InstList     <- data.frame(InstrumentsList(AccountType,Token,AccountID))[,c(1,3)]
+InstList     <- data.frame(InstrumentsList(AccountType,Token,AccountID,APIVersion))[,c(1,3)]
 Instrument   <- InstList[117,1]
-PastPriceAPI <- HisPrices(AccountType,Granularity,DayAlign,TimeAlign,Token,Instrument,Start,End)
+PastPriceAPI <- HisPrices(AccountType,Granularity,DayAlign,TimeAlign,Token,Instrument,Start,End,APIVersion)
 ```
 
 ### 5. Minimal Functional Example
